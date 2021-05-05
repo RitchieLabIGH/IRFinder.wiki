@@ -10,27 +10,33 @@
 * Samtools >= 1.4      
 * Bedtools >= 2.20    
 * Minimap2 >= 2.00 ( If you want to use Long RunMode) 
-* SUPPA2 >= 2.30 ( If tou want to use the Diff RunMode )      
+* SUPPA2 >= 2.30 and DESeq2 ( If tou want to use the Diff RunMode )      
     
 ### Download ([Releases](https://github.com/RitchieLabIGH/IRFinder/releases))
 ```
-wget https://github.com/RitchieLabIGH/IRFinder/archive/v2.0.0.tar.gz
+wget https://github.com/RitchieLabIGH/IRFinder/archive/refs/tags/v2.0-beta.tar.gz
 tar -zxvf v2.0.0.tar.gz
+
 ```
 In alternative, you can use the **Singularity image**
+
 ```
-wget https://github.com/RitchieLabIGH/IRFinder/archive/IRFinder_v2.0.gz
-gzip -d IRFinder_v2.0.gz
+wget https://github.com/RitchieLabIGH/IRFinder/releases/download/v2.0-beta/IRFinder
+singularity run IRFinder --help
+
 ```
 
 
 ### Installation  
-On most machines, IRFinder can run out of box. You only need to give execution permissions to IRFinder scripts and you're ready to go.    
+On most machines, IRFinder can run out of box. 
+You only need to give execution permissions to IRFinder scripts and you're ready to go
+
 ```
 chmod -R a+x IRFinder-2.0.0/bin
 ``` 
    
 ### Compilation [suggested]   
+
 An installation script allows a local or global installation of IRFinder
 ```
 git clone https://github.com/RitchieLabIGH/IRFinder
@@ -42,7 +48,7 @@ sudo ./install.sh
 ```
 For a local installation
 ```
-install.sh local
+./install.sh local
 ```
 To remove IRFinder globally or locally
 ```
