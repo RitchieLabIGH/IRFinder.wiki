@@ -4,17 +4,21 @@ Before running IR analysis, a IRFinder reference is required. The details of the
 * For directional sequencing, only features on the same strand as the intron are excluded. For non-directional sequencing, exclusions are omnidirectional. Regions of poor unique mappability are determined by mapping synthetic reads to the genome. Synthetic reads are 70bp single end, stepped at 10bp across the entire reference genome. 
 * Reads uniquely mapping to the correct location are tallied. Any 70bp stretch without at least 5 unique reads is considered poorly mappable and excluded from the measurable intron area regardless of strand/direction.
 
+**Precomputed mapability files** are available for [hg38](https://github.com/RitchieLabIGH/IRFinder/tree/main/REF/Mapabilities/hg38) under the subfolder REF/Mapabilities/hg38/ for reads of length 70, 100 and 150. You can give them with the `-M` argument in any of the following mode and save lots of time! If you want to share mapabilities files of other reference genome with the community, send them to us and we'll include them in the folder.
+
 Building IRFinder reference can be done in any of the following mode:  
 
 ### 1. `BuildRef` Mode: build a reference from Ensembl FTP site  
 Under this mode, IRFinder requires an Ensembl FTP address to the GTF file of the genome. For example, the following command will build a reference for IRFinder in `REF/Human-GRCh38-release100`, based on the Ensembl human genome GRCh38 and the Release 100 of gene annotations.
 ```
-$ bin/IRFinder -m BuildRef -r REF/Human-GRCh38-release100 \      
+$ IRFinder BuildRef -r REF/Human-GRCh38-release100 \      
   -e REF/extra-input-files/RNA.SpikeIn.ERCC.fasta.gz \           
   -b REF/extra-input-files/Human_hg38_nonPolyA_ROI.bed \     
   ftp://ftp.ensembl.org/pub/release-100/gtf/homo_sapiens/Homo_sapiens.GRCh38.100.gtf.gz
 ``` 
-Note, the `-e`, `-b` and `-R` arguments are optional. IRFinder provides command ERCC sequences at `REF/extra-input-files/RNA.SpikeIn.ERCC.fasta.gz`, which can be applied on any genome via `-e` option. IRFinder also provides BED files for `-b` and `-R` in `REF/extra-input-files` folder, but they are genome-specific.    
+
+Note, the `-e`, `-b` and `-R` arguments are optional. IRFinder provides command ERCC sequences at `REF/extra-input-files/RNA.SpikeIn.ERCC.fasta.gz`, which can be applied on any genome via `-e` option. IRFinder also provides BED files for `-b` and `-R` in `REF/extra-input-files` folder, but they are genome-specific.
+
     
 ### 2. `BuildRefProcess` Mode: build a reference from local FASTA and GTF files  
 Otherwise, one can build reference from local files if the genome FASTA file and transcriptome GTF file have already been downloaded and unzipped:
@@ -24,28 +28,33 @@ $ mkdir REF/Human-GRCh37-release75                                              
 $ ln -s /FULL_PATH/downloads/Homo_sapiens.GRCh37.75.fasta REF/Human-GRCh37-release75/genome.fa        #File name MUST be "genome.fa". Case-sensitive. FULL PATH of the original file must be given to make link work.
 $ ln -s /FULL_PATH/downloads/Homo_sapiens.GRCh37.75.gtf REF/Human-GRCh37-release75/transcripts.gtf    #File name MUST be "transcripts.gtf". Case-sensitive. FULL PATH of the original file must be given to make link work. 
 
-# Alternatively, copy the fasta and gtf file into the folder also works. Again, file names must be "genome.fa" and 
-"transcripts.gtf".
+# Alternatively, copy the fasta and gtf file into the folder also works. Again, file names must be "genome.fa" and "transcripts.gtf".
 
-$ bin/IRFinder -m BuildRefProcess -r REF/Human-GRCh37-release75 \
+$ IRFinder BuildRefProcess -r REF/Human-GRCh37-release75 \
   -e REF/extra-input-files/RNA.SpikeIn.ERCC.fasta.gz \
   -b REF/extra-input-files/Human_hg19_wgEncodeDacMapabilityConsensusExcludable.bed.gz \
   -R REF/extra-input-files/Human_hg19_nonPolyA_ROI.bed       
 ````
 ### 3. `BuildRefFromSTARRef` Mode: build a reference from local STAR reference    
+
 In the above two modes, IRFinder builds reference starting by building a STAR transcriptome reference. If the STAR reference for the transcriptome of interest has already existed, IRFinder can take advantage of it by `BuildRefFromSTARRef` mode, which avoids rebuilding the STAR reference and saves a significant amount of total preparation time.  
+You can 
+
 ```
-$ bin/IRFinder -m BuildRefFromSTARRef -r REF/Human-GRCh38-release100 -x EXISTING_STAR_REFERENCE \    
+$ IRFinder BuildRefFromSTARRef -r REF/Human-GRCh38-release100 -x EXISTING_STAR_REFERENCE \    
   -e REF/extra-input-files/RNA.SpikeIn.ERCC.fasta.gz \        
   -b REF/extra-input-files/Human_hg38_nonPolyA_ROI.bed           
-```  
+```
+You can add the `-l` flag to link the STAR reference instead of copy it inside the REF/Human-GRCh38-release100 folder.
 Please note: by default, `BuildRefFromSTARRef` mode automatically looks for the original FASTA and GTF files used to generate the `EXISTING_STAR_REFERENCE`. Specifically, IRFinder investigates 'genomeParameters.txt' in `EXISTING_STAR_REFERENCE` folder. If both files can be located, IRFinder will continue to generate reference, ignoring '-f' and '-g' options. If either file is missing, IRFinder will quit and you have to re-run it by giving both '-f' and '-g' options:
+
+
 ```
 # If the original FASTA and GTF files used to generate EXISTING_STAR_REFERENCE can not be found,
 # users can feed both files manually
 # WARNING: users MUST make sure that the manually parsed FASTA and GTF are compatible with EXISTING_STAR_REFERENCE
 
-$ bin/IRFinder -m BuildRefFromSTARRef -r REF/Human-GRCh38-release100 -x EXISTING_STAR_REFERENCE \
+$ IRFinder BuildRefFromSTARRef -r REF/Human-GRCh38-release100 -x EXISTING_STAR_REFERENCE \
   -f FULL_PATH_OF_FASTA \
   -g FULL_PATH_OF_GTF \    
   -e REF/extra-input-files/RNA.SpikeIn.ERCC.fasta.gz \        

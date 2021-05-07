@@ -1,4 +1,43 @@
+## Singularity/Docker
+We suggest to use [**Singularity**](https://sylabs.io/guides/3.7/user-guide/) or **Docker** to run your experiment in a reproducible environment. Another advantage is that you won't need any other dependency except Singularity or Docker themself!
+
+### Singularity
+
+You can download the singularity images of each version in the assets of the [release page](https://github.com/RitchieLabIGH/IRFinder/releases) or you can generate it using:
+
+```
+singularity build -F ./IRFinder docker://cloxd/irfinder:2.0 
+```
+
+Once you have the singularity image, you can use wherever you want (the only dependency is Singularity) with:
+
+```
+singularity run IRFinder --help
+
+```
+
+### Docker
+To generate a Docker image:
+
+```
+docker pull cloxd/irfinder:2.0
+```
+To use it
+
+```
+docker run cloxd/irfinder:2.0 --help
+```
+
+Note that with docker you need to specify all the paths you want to mount, for example:
+
+```
+docker run -w $PWD -v $PWD:PWD cloxd/irfinder:2.0 --help
+```
+    
+## Manual installation ([Releases](https://github.com/RitchieLabIGH/IRFinder/releases))
+
 ### Minimal System Requirements     
+
 **OS**
 * Linux distro (Compatibility on MacOS is NOT guaranteed. Windows is NOT supported, but you can [install Ubuntu on Windows 10](https://ubuntu.com/tutorials/ubuntu-on-windows#1-overview) ) 
 * GLIBC >= 2.14
@@ -11,16 +50,13 @@
 * Bedtools >= 2.20    
 * Minimap2 >= 2.00 ( If you want to use Long RunMode) 
 * SUPPA2 >= 2.30 ( If tou want to use the Diff RunMode )      
-    
-### Download ([Releases](https://github.com/RitchieLabIGH/IRFinder/releases))
+
+
+### Download
+
 ```
-wget https://github.com/RitchieLabIGH/IRFinder/archive/v2.0.0.tar.gz
+wget https://github.com/RitchieLabIGH/IRFinder/archive/refs/tags/v2.0-beta.zip
 tar -zxvf v2.0.0.tar.gz
-```
-In alternative, you can use the **Singularity image**
-```
-wget https://github.com/RitchieLabIGH/IRFinder/archive/IRFinder_v2.0.gz
-gzip -d IRFinder_v2.0.gz
 ```
 
 
@@ -50,7 +86,7 @@ sudo install.sh remove global
 install.sh remove local
 ```
     
-### Errors
+## Errors
     
 **Error 1**
 ```

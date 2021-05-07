@@ -1,4 +1,4 @@
 Depending on the number of replicates per condition in the experiment design, we provide the following approaches for differential IR analysis:    
 **No replicate**: [Audic and Claverie Test](https://github.com/RitchieLabIGH/IRFinder/wiki/No-Replicates-via-Audic-and-Claverie-Test)    
 **No more than two (<=2) replicates** per condition: [Audic and Claverie Test with pooled samples](https://github.com/RitchieLabIGH/IRFinder/wiki/Small-Amounts-of-Replicates-via-Audic-and-Claverie-Test)    
-**No less than three (>=3) replicates** per condition: [Generalized Linear Model](https://github.com/RitchieLabIGH/IRFinder/wiki/Generalized-Linear-Model-with-Replicates) (GLM)    
+**No less than three (>=3) replicates** per condition: [using DESeq2 or SUPPA2 wrappers](https://github.com/RitchieLabIGH/IRFinder/wiki/Differential-IR-Analysis-With-Replicates)

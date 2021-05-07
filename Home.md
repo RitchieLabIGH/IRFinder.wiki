@@ -10,7 +10,7 @@
 * [Differential IR Analysis](https://github.com/RitchieLabIGH/IRFinder/wiki/Differential-IR-Analysis)  
     * [No replicates](https://github.com/RitchieLabIGH/IRFinder/wiki/No-Replicates-via-Audic-and-Claverie-Test)  
     * [<=2 replicates](https://github.com/RitchieLabIGH/IRFinder/wiki/Small-Amounts-of-Replicates-via-Audic-and-Claverie-Test)  
-    * [>=3 replicates via GLM](https://github.com/RitchieLabIGH/IRFinder/wiki/Generalized-Linear-Model-with-Replicates)       
+    * [>=3 replicates via DESeq2 or SUPPA2 wrappers](https://github.com/RitchieLabIGH/IRFinder/wiki/Differential-IR-Analysis-With-Replicates)       
 * [Troubleshoot](https://github.com/RitchieLabIGH/IRFinder/wiki/Troubleshoot)    
 * [Report Bugs](https://github.com/RitchieLabIGH/IRFinder/wiki/Report-Bugs)
 
