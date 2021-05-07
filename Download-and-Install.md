@@ -55,18 +55,21 @@ docker run -w $PWD -v $PWD:PWD cloxd/irfinder:2.0 --help
 ### Download
 
 ```
-wget https://github.com/RitchieLabIGH/IRFinder/archive/refs/tags/v2.0-beta.zip
-tar -zxvf v2.0.0.tar.gz
+wget https://github.com/RitchieLabIGH/IRFinder/archive/refs/tags/v2.0-beta.tar.gz
+tar -zxvf v2.0-beta.tar.gz
 ```
 
 
 ### Installation  
-On most machines, IRFinder can run out of box. You only need to give execution permissions to IRFinder scripts and you're ready to go.    
+On most machines, IRFinder can run out of box. 
+You only need to give execution permissions to IRFinder scripts and you're ready to go
+
 ```
 chmod -R a+x IRFinder-2.0.0/bin
 ``` 
    
 ### Compilation [suggested]   
+
 An installation script allows a local or global installation of IRFinder
 ```
 git clone https://github.com/RitchieLabIGH/IRFinder
@@ -78,7 +81,7 @@ sudo ./install.sh
 ```
 For a local installation
 ```
-install.sh local
+./install.sh local
 ```
 To remove IRFinder globally or locally
 ```
