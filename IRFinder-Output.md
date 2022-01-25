@@ -4,6 +4,10 @@
 The main output file listing metrics for all measured introns. This is always an output no matter the input data is directional or non-directional RNA-Seq.
 * `IRFinder-IR-dir.txt`     
 The equivalent main output file, only output for directional RNA-Seq, with analysis completed using strand-specific detail. There is no need to tell IRFinder if your data is non-directional / first-strand / second-strand - it decides automatically and outputs the relevant analysis.    
+* `IRFinder-IR-[dir|nondir]-val.txt`      
+When the CNN validation is enabled, those files contain a subset of the correspondent IRFinder-IR-[dir|nondir].txt entries validated by the CNN.
+By default, only entries having IR ratio grater than 0.05 and no warnings are considered for the validation, but the user can change the minimum IR ratio using the argument -R and the warnings allowed using the argument -w of the BAM and FASTQ modes. 
+The column number 5, Null in the original entries, is replaced by the CNN_IR score, that is the probability given by the CNN model to the entry to be an Intron Retention. 
 * `IRFinder-ChrCoverage.txt`    
 Number of reads mapped to each of the chromosomes. The last three columns represent total number of reads, number of reads on the positive strand and number of reads on the negative strand, respectivly.    
 * `IRFinder-JuncCount.txt`    
