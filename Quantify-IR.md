@@ -52,13 +52,13 @@ $ bin/IRFinder Long -r REF/Human-hg19-release75 -d SRR900288_irfinder \
   SRR900288_1.fastq SRR900288_2.fastq
 ```  
 
-## BAM Mode (`-m BAM`)
+## BAM Mode (`BAM`)
 **We highly recommend using `BAM` mode if users have already aligned RNASeq reads by STAR before running IRFinder.** In this mode, IRFinder directly quantifies IR without re-aligning the reads again. This benefits the analysis consistency that all the results, including those from IRFinder and other RNASeq-related analysis, derived from the same alignment. This is because the default STAR call by IRFinder might be different from the STAR call of the original alignment, as aforementioned.   
     
 The following command will implement IR quantification on a BAM file and save the results in the new `SRR900288_irfinder` folder, defined by `-d` option.     
 
 ```
-$ bin/IRFinder -m BAM -r REF/Human-hg19-release75 -d SRR900288_irfinder \    
+$ bin/IRFinder BAM -r REF/Human-hg19-release75 -d SRR900288_irfinder \    
   Unsorted.bam
 ```
 
