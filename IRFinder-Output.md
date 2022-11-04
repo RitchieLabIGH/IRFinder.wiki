@@ -48,7 +48,10 @@ Chromosome of the intron.
 0-indexed coordinate indicating the end of an intronic region. Please note, the range of an intronic region is half-open, e.g.[start,end), follows the same rule of a BED format.  
 
 **Column4: Gene Symbol/Ensembl ID/Static Warning**  
-In which gene the intron locates. Static warning indicates if an annotated intron is overlapped with other features such as an alternative exon.  
+In which gene the intron locates. Static warning indicates if an annotated intron is overlapped with other features such as an alternative exon. If the feature is on the same strand, the region is excluded from the reference for that intron.
+The "clean" means that, after removing the overlapping features on the same strand, more than 70% of the original intron has not been masked and its length is greater than 40, otherwise the intron is not considered.
+In case there is an overlapping feature on the opposite strand, it's marked as anti-near or anti-over ( depending on if is overlapping or is just in the neighbours ).
+In case an exon is covering the whole intron on the same strand, it's not masked but it's marked as known-exon.
 
 **Column5: Null**  
 This column is not used. Retained to maintain the first 6 columns as BED format.
