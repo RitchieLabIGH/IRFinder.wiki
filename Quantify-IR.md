@@ -63,5 +63,8 @@ $ bin/IRFinder BAM -r REF/Human-hg19-release75 -d SRR900288_irfinder \
 ```
 
 If you want to use the **long read** adjusted algorithm, add the `-l` flag. 
+In this mode, the main changes are:
+ - allows up to three nucleotide jitter in exonic boundaries when calculating correctly spliced introns ( -j option to modify the number of jitter) 
+ - consider the minimum read depth rather than the median when considering retained intron abundance. 
      
 If you found [no read mapped](https://github.com/RitchieLabIGH/IRFinder/wiki/Troubleshoot#issue-3-no-read-mapped-in-the-bam-mode) after the BAM-mode analysis as described in the [Troubleshoot](https://github.com/RitchieLabIGH/IRFinder/wiki/Troubleshoot) session, please first try the solution provided there.   
